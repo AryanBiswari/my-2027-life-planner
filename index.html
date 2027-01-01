@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My 2027 Life Planner</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Subtle toast container -->
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <!-- Top Header Bar -->
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="header-top-row">
+        <div class="brand-group">
+          <div class="year-badge" aria-label="Year 2027">
+            <span class="badge-holes"><span></span><span></span></span>
+            <span class="badge-top">CAL</span>
+            <span class="badge-num">2027</span>
+          </div>
+          <div class="greeting-block">
+            <h1 id="greeting-text" class="greeting-title">Good afternoon!</h1>
+            <p id="header-date" class="header-subtitle">Friday, January 1, 2027 • Day 1 of 365</p>
+          </div>
+        </div>
+
+        <div class="stats-group">
+          <div class="stat-pill streak-pill" title="Current daily streak">
+            <span class="stat-icon">🔥</span>
+            <div class="stat-meta">
+              <span id="streak-count" class="stat-val">5</span>
+              <span class="stat-lbl">day streak</span>
+            </div>
+          </div>
+          <div class="stat-pill points-pill" title="Total gamified points">
+            <span class="stat-icon">⭐</span>
+            <div class="stat-meta">
+              <span id="points-count" class="stat-val">420</span>
+              <span class="stat-lbl">points</span>
+            </div>
+          </div>
+          <button id="reset-demo-btn" class="header-action-btn" title="Reset sample demo data">
+            ↺ Reset
+          </button>
+        </div>
+      </div>
+
+      <!-- Horizontal Navigation Tabs -->
+      <nav class="nav-tabs" role="tablist" aria-label="Planner sections">
+        <button class="nav-tab active" data-tab="today" role="tab" aria-selected="true">
+          <span class="tab-emoji">☀️</span> Today
+        </button>
+        <button class="nav-tab" data-tab="goals" role="tab" aria-selected="false">
+          <span class="tab-emoji">🏔️</span> Goals
+        </button>
+        <button class="nav-tab" data-tab="health" role="tab" aria-selected="false">
+          <span class="tab-emoji">💧</span> Health
+        </button>
+        <button class="nav-tab" data-tab="money" role="tab" aria-selected="false">
+          <span class="tab-emoji">₹</span> Money
+        </button>
+        <button class="nav-tab" data-tab="journal" role="tab" aria-selected="false">
+          <span class="tab-emoji">📓</span> Journal
+        </button>
+        <button class="nav-tab" data-tab="library" role="tab" aria-selected="false">
+          <span class="tab-emoji">📚</span> Library
+        </button>
+        <button class="nav-tab" data-tab="year" role="tab" aria-selected="false">
+          <span class="tab-emoji">🗓️</span> Year
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="main-container">
+    <!-- ==================== TODAY TAB ==================== -->
+    <section id="tab-today" class="tab-panel active" role="tabpanel">
+      <!-- Top Hero: Gamified Mountain Climber + Quick Pulse -->
+      <div class="today-hero-grid">
+        <div class="card mountain-hero-card">
+          <div class="card-header-row">
+            <div>
+              <h2 class="card-title">Today's Climb</h2>
+              <p class="card-subtitle">Check off tasks &amp; routines to reach the summit!</p>
+            </div>
+            <div class="climb-percent-badge">
+              <span id="today-climb-pct">0%</span>
+              <small>summit</small>
+            </div>
+          </div>
+          <div class="mountain-stage" id="today-mountain-stage">
+            <!-- Rendered by JS -->
+          </div>
+          <div class="climb-progress-bar">
+            <div id="today-climb-fill" class="climb-progress-fill" style="width: 0%"></div>
+          </div>
+          <div class="climb-footer-meta">
+            <span id="today-climb-stats">0 / 0 completed today</span>
+            <span class="xp-hint">+20 pts per priority • +10 pts per task</span>
+          </div>
+        </div>
+
+        <!-- Pomodoro Focus Timer Card -->
+        <div class="card pomodoro-card">
+          <div class="card-header-row">
+            <div>
+              <h2 class="card-title">Focus Timer</h2>
+              <p class="card-subtitle">Climb while you focus</p>
+            </div>
+            <span class="badge-soft-yellow">+25 pts / session</span>
+          </div>
+          <div class="pomo-modes">
+            <button class="pomo-mode-btn active" data-mode="focus" data-mins="25">Focus 25m</button>
+            <button class="pomo-mode-btn" data-mode="short" data-mins="5">Short 5m</button>
+            <button class="pomo-mode-btn" data-mode="long" data-mins="15">Long 15m</button>
+          </div>
+          <div class="pomo-visual-wrap">
+            <div id="pomo-mini-mountain" class="pomo-mini-mountain"></div>
+            <div class="pomo-time-display" id="pomo-display">25:00</div>
+          </div>
+          <div class="pomo-controls">
+            <button id="pomo-start-btn" class="btn btn-primary">▶ Start</button>
+            <button id="pomo-reset-btn" class="btn btn-outline">↺ Reset</button>
+          </div>
+          <p class="pomo-sessions-note">Sessions completed today: <strong id="pomo-sessions-count">1</strong></p>
+        </div>
+      </div>
+
+      <!-- One-Tap Health & Mood Mini Strip on Today -->
+      <div class="quick-health-grid" id="today-health-strip">
+        <!-- Rendered by JS (synced with Health tab) -->
+      </div>
+
+      <!-- Core Today Columns: Priorities + To-Do + Routines + Schedule -->
+      <div class="today-columns-grid">
+        <!-- Top 3 Priorities -->
+        <div class="card">
+          <div class="card-header-row">
+            <h2 class="card-title">🎯 Top 3 Priorities</h2>
+            <span class="badge-soft-blue" id="priorities-count-badge">0/3</span>
+          </div>
+          <div id="priorities-list" class="priorities-list"></div>
+        </div>
+
+        <!-- Daily Routines -->
+        <div class="card">
+          <div class="card-header-row">
+            <h2 class="card-title">🌅 Daily Routines</h2>
+            <span class="badge-soft-blue" id="routines-count-badge">0/0</span>
+          </div>
+          <div id="routines-list" class="checklist-stack"></div>
+          <form id="add-routine-form" class="inline-add-form">
+            <input type="text" id="new-routine-input" placeholder="Add a daily routine..." maxlength="60" />
+            <button type="submit" class="btn btn-sm btn-primary">+</button>
+          </form>
+        </div>
+
+        <!-- To-Do List -->
+        <div class="card">
+          <div class="card-header-row">
+            <h2 class="card-title">✅ To-Do List</h2>
+            <span class="badge-soft-blue" id="todos-count-badge">0/0</span>
+          </div>
+          <div id="todos-list" class="checklist-stack"></div>
+          <form id="add-todo-form" class="inline-add-form">
+            <input type="text" id="new-todo-input" placeholder="Add a task..." maxlength="80" />
+            <button type="submit" class="btn btn-sm btn-primary">Add</button>
+          </form>
+        </div>
+
+        <!-- Time-Blocked Schedule -->
+        <div class="card">
+          <div class="card-header-row">
+            <h2 class="card-title">🕒 Today's Schedule</h2>
+            <span class="badge-soft-yellow">Time blocks</span>
+          </div>
+          <div id="schedule-list" class="schedule-list"></div>
+          <form id="add-schedule-form" class="inline-add-form schedule-add-form">
+            <input type="text" id="new-sched-time" placeholder="09:00 AM" class="input-time" maxlength="10" />
+            <input type="text" id="new-sched-title" placeholder="Time block activity..." maxlength="60" />
+            <button type="submit" class="btn btn-sm btn-primary">+</button>
+          </form>
+        </div>
+      </div>
+
+      <!-- Weekly Habit Tracker Grid -->
+      <div class="card habit-card">
+        <div class="card-header-row">
+          <div>
+            <h2 class="card-title">📅 Weekly Habit Tracker</h2>
+            <p class="card-subtitle">Click any box (Mon–Sun) to check off your habit (+5 pts each)</p>
+          </div>
+          <div class="habit-summary-pill" id="habit-week-summary">0% this week</div>
+        </div>
+        <div class="table-scroll">
+          <table class="habit-table" id="habit-table">
+            <!-- Rendered by JS -->
+          </table>
+        </div>
+        <form id="add-habit-form" class="inline-add-form habit-add-form">
+          <input type="text" id="new-habit-input" placeholder="Add a new habit (e.g., Meditate 10 min)..." maxlength="48" />
+          <button type="submit" class="btn btn-sm btn-primary">+ Add Habit</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- ==================== GOALS TAB ==================== -->
+    <section id="tab-goals" class="tab-panel" role="tabpanel">
+      <div class="section-banner-row">
+        <div>
+          <h2 class="section-title">2027 Goal Mountains</h2>
+          <p class="section-subtitle">Each goal is its own climb. Complete milestones to send your climber to the flag!</p>
+        </div>
+        <button id="toggle-add-goal-btn" class="btn btn-primary">+ New Goal Mountain</button>
+      </div>
+
+      <!-- Add Goal Form (collapsible) -->
+      <div id="add-goal-panel" class="card add-goal-card hidden">
+        <h3 class="card-title">Create a New Goal</h3>
+        <form id="add-goal-form" class="goal-form-grid">
+          <div class="form-field">
+            <label for="goal-title-input">Goal Name</label>
+            <input type="text" id="goal-title-input" placeholder="e.g., Run a Half Marathon" required maxlength="50" />
+          </div>
+          <div class="form-field">
+            <label for="goal-category-input">Category</label>
+            <select id="goal-category-input">
+              <option value="Career">Career</option>
+              <option value="Health">Health</option>
+              <option value="Learning">Learning</option>
+              <option value="Finance">Finance</option>
+              <option value="Personal">Personal</option>
+            </select>
+          </div>
+          <div class="form-field form-field-wide">
+            <label for="goal-milestones-input">Sub-milestones (comma separated)</label>
+            <input
+              type="text"
+              id="goal-milestones-input"
+              placeholder="e.g., Run 5km, Run 10km, Buy shoes, Complete 21km"
+              required
+            />
+          </div>
+          <div class="form-actions-row">
+            <button type="submit" class="btn btn-primary">Add Goal</button>
+            <button type="button" id="cancel-add-goal-btn" class="btn btn-outline">Cancel</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Overall Goals Summary Strip -->
+      <div class="goals-summary-strip" id="goals-summary-strip"></div>
+
+      <!-- Goals Mini-Mountains Grid -->
+      <div id="goals-grid" class="goals-grid"></div>
+    </section>
+
+    <!-- ==================== HEALTH TAB ==================== -->
+    <section id="tab-health" class="tab-panel" role="tabpanel">
+      <div class="section-banner-row">
+        <div>
+          <h2 class="section-title">Health &amp; Mood Check-In</h2>
+          <p class="section-subtitle">One-tap daily wellness trackers synced live with your Today dashboard.</p>
+        </div>
+        <span class="badge-soft-blue" id="health-date-pill">Today</span>
+      </div>
+
+      <div id="health-full-grid" class="health-full-grid">
+        <!-- Rendered by JS -->
+      </div>
+
+      <div class="card">
+        <div class="card-header-row">
+          <div>
+            <h2 class="card-title">Weekly Wellness Snapshot</h2>
+            <p class="card-subtitle">Track how your sleep, water, mood &amp; energy trend through the week</p>
+          </div>
+        </div>
+        <div id="health-history-chart" class="health-history-grid"></div>
+      </div>
+    </section>
+
+    <!-- ==================== MONEY TAB ==================== -->
+    <section id="tab-money" class="tab-panel" role="tabpanel">
+      <div class="section-banner-row">
+        <div>
+          <h2 class="section-title">Money &amp; Saving Jars (₹ INR)</h2>
+          <p class="section-subtitle">Stay on top of monthly income, expenses, subscriptions, saving jars, and no-spend days.</p>
+        </div>
+        <div class="salary-edit-inline">
+          <label for="monthly-salary-input">Monthly Salary:</label>
+          <div class="rupee-input-wrap">
+            <span>₹</span>
+            <input type="number" id="monthly-salary-input" min="0" step="500" />
+          </div>
+        </div>
+      </div>
+
+      <!-- Overview Cards: In / Out / Left -->
+      <div class="money-overview-grid" id="money-overview-cards"></div>
+
+      <!-- Saving Jars Section -->
+      <div class="card">
+        <div class="card-header-row">
+          <div>
+            <h2 class="card-title">🫙 Visual Saving Jars</h2>
+            <p class="card-subtitle">Tap <strong>+₹500</strong> to drop animated gold coins straight into your jar!</p>
+          </div>
+          <button id="toggle-add-jar-btn" class="btn btn-sm btn-primary">+ New Jar</button>
+        </div>
+        <form id="add-jar-form" class="inline-jar-form hidden">
+          <input type="text" id="jar-name-input" placeholder="Jar name (e.g., Goa Trip)" required maxlength="30" />
+          <input type="number" id="jar-target-input" placeholder="Target ₹" required min="500" step="500" />
+          <input type="number" id="jar-current-input" placeholder="Saved ₹" min="0" step="100" value="0" />
+          <button type="submit" class="btn btn-sm btn-primary">Create</button>
+          <button type="button" id="cancel-add-jar-btn" class="btn btn-sm btn-outline">Cancel</button>
+        </form>
+        <div id="saving-jars-grid" class="saving-jars-grid"></div>
+      </div>
+
+      <div class="money-bottom-grid">
+        <!-- Log Income / Expense -->
+        <div class="card">
+          <div class="card-header-row">
+            <h2 class="card-title">💸 Income &amp; Expenses</h2>
+            <span class="badge-soft-blue" id="tx-count-badge">0 entries</span>
+          </div>
+          <form id="add-tx-form" class="tx-form">
+            <select id="tx-type-input">
+              <option value="expense">Expense (-)</option>
+              <option value="income">Income (+)</option>
+            </select>
+            <input type="text" id="tx-desc-input" placeholder="Description (e.g., Groceries)" required maxlength="45" />
+            <input type="text" id="tx-cat-input" placeholder="Category" maxlength="20" value="General" />
+            <input type="number" id="tx-amt-input" placeholder="₹ Amount" required min="1" step="1" />
+            <button type="submit" class="btn btn-sm btn-primary">Log</button>
+          </form>
+          <div id="tx-list" class="tx-list"></div>
+        </div>
+
+        <!-- Subscriptions + No-Spend Calendar -->
+        <div class="money-side-stack">
+          <div class="card">
+            <div class="card-header-row">
+              <h2 class="card-title">🔁 Subscriptions</h2>
+              <span class="badge-soft-yellow" id="subs-total-badge">₹0 / mo</span>
+            </div>
+            <div id="subs-list" class="subs-list"></div>
+            <form id="add-sub-form" class="inline-add-form sub-add-form">
+              <input type="text" id="sub-name-input" placeholder="Service (e.g., Spotify)" required maxlength="30" />
+              <input type="number" id="sub-cost-input" placeholder="₹/mo" required min="1" step="1" class="input-cost" />
+              <button type="submit" class="btn btn-sm btn-primary">+</button>
+            </form>
+          </div>
+
+          <div class="card">
+            <div class="card-header-row">
+              <div>
+                <h2 class="card-title">🪙 No-Spend Days</h2>
+                <p class="card-subtitle">Tap a date to mark a gold no-spend circle</p>
+              </div>
+              <span class="no-spend-counter" id="no-spend-count">0 days</span>
+            </div>
+            <div class="cal-month-nav">
+              <button id="cal-prev-btn" class="btn-icon" aria-label="Previous month">‹</button>
+              <strong id="cal-month-label">January 2027</strong>
+              <button id="cal-next-btn" class="btn-icon" aria-label="Next month">›</button>
+            </div>
+            <div class="cal-weekdays">
+              <span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span>
+            </div>
+            <div id="no-spend-calendar" class="no-spend-calendar"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== JOURNAL TAB ==================== -->
+    <section id="tab-journal" class="tab-panel" role="tabpanel">
+      <div class="section-banner-row">
+        <div>
+          <h2 class="section-title">Daily Journal &amp; Reflection</h2>
+          <p class="section-subtitle">Capture wins, gratitude, and quiet thoughts for 2027.</p>
+        </div>
+        <div class="journal-date-bar">
+          <label for="journal-date-picker">Entry date:</label>
+          <input type="date" id="journal-date-picker" min="2027-01-01" max="2027-12-31" />
+        </div>
+      </div>
+
+      <div class="journal-grid">
+        <!-- Daily Entry Card -->
+        <div class="card journal-editor-card">
+          <div class="card-header-row">
+            <h2 class="card-title">📝 Daily Entry</h2>
+            <span id="journal-save-status" class="badge-soft-blue">Saved locally</span>
+          </div>
+
+          <div class="journal-field">
+            <label for="journal-win">🏆 Win of the day</label>
+            <input type="text" id="journal-win" placeholder="What made you proud today?" />
+          </div>
+
+          <div class="journal-field">
+            <label>✨ Three good things</label>
+            <div class="three-good-stack">
+              <input type="text" id="journal-good-1" placeholder="1. Something small that sparked joy..." />
+              <input type="text" id="journal-good-2" placeholder="2. Someone or something you're grateful for..." />
+              <input type="text" id="journal-good-3" placeholder="3. A good moment from today..." />
+            </div>
+          </div>
+
+          <div class="journal-field">
+            <label for="journal-body">💭 Freeform journal entry</label>
+            <textarea id="journal-body" rows="5" placeholder="Write whatever is on your mind today..."></textarea>
+          </div>
+
+          <div class="journal-field">
+            <label for="journal-sleep-note">🌙 Before you sleep</label>
+            <textarea id="journal-sleep-note" rows="3" placeholder="Let go of today &amp; set one calm intention for tomorrow..."></textarea>
+          </div>
+
+          <div class="journal-actions">
+            <button id="save-journal-btn" class="btn btn-primary">💾 Save Entry (+15 pts)</button>
+          </div>
+        </div>
+
+        <!-- Side Column: Weekly Review + Past Entries -->
+        <div class="journal-side-stack">
+          <div class="card weekly-review-card">
+            <div class="card-header-row">
+              <h2 class="card-title">🌟 Weekly Review</h2>
+              <span id="journal-week-badge" class="badge-soft-yellow">Week 1</span>
+            </div>
+            <div class="journal-field">
+              <label for="review-well">What went well this week?</label>
+              <textarea id="review-well" rows="2" placeholder="Celebrate your momentum..."></textarea>
+            </div>
+            <div class="journal-field">
+              <label for="review-improve">What can improve next week?</label>
+              <textarea id="review-improve" rows="2" placeholder="One gentle adjustment..."></textarea>
+            </div>
+            <div class="journal-field">
+              <label for="review-focus">Top focus for next week</label>
+              <input type="text" id="review-focus" placeholder="Your #1 intention..." />
+            </div>
+            <button id="save-review-btn" class="btn btn-sm btn-primary">Save Weekly Review</button>
+          </div>
+
+          <div class="card">
+            <div class="card-header-row">
+              <h2 class="card-title">🗂️ Saved Entries</h2>
+              <span class="badge-soft-blue" id="journal-entries-count">0</span>
+            </div>
+            <div id="journal-entries-list" class="journal-entries-list"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== LIBRARY TAB ==================== -->
+    <section id="tab-library" class="tab-panel" role="tabpanel">
+      <div class="section-banner-row">
+        <div>
+          <h2 class="section-title">My 2027 Library</h2>
+          <p class="section-subtitle">Track books you've finished, what you're reading now, and what to watch next.</p>
+        </div>
+        <span class="badge-soft-yellow" id="library-finished-count">0 books finished</span>
+      </div>
+
+      <!-- Visual Bookshelf -->
+      <div class="card bookshelf-card">
+        <div class="card-header-row">
+          <div>
+            <h2 class="card-title">📚 Finished Bookshelf</h2>
+            <p class="card-subtitle">Click any book spine to inspect or remove it</p>
+          </div>
+          <button id="toggle-add-finished-btn" class="btn btn-sm btn-outline">+ Add Finished Book</button>
+        </div>
+        <form id="add-finished-form" class="inline-library-form hidden">
+          <input type="text" id="fin-title-input" placeholder="Book title" required maxlength="40" />
+          <input type="text" id="fin-author-input" placeholder="Author" maxlength="30" />
+          <select id="fin-color-input" aria-label="Spine color">
+            <option value="#2563EB">Royal Blue</option>
+            <option value="#F59E0B">Warm Gold</option>
+            <option value="#10B981">Emerald</option>
+            <option value="#EF4444">Coral Red</option>
+            <option value="#8B5CF6">Indigo</option>
+            <option value="#EC4899">Rose</option>
+            <option value="#0F766E">Teal</option>
+          </select>
+          <button type="submit" class="btn btn-sm btn-primary">Shelve</button>
+          <button type="button" id="cancel-add-finished-btn" class="btn btn-sm btn-outline">Cancel</button>
+        </form>
+        <div class="bookshelf-stage">
+          <div id="bookshelf-spines" class="bookshelf-spines"></div>
+          <div class="shelf-plank"></div>
+        </div>
+        <div id="selected-book-detail" class="selected-book-detail hidden"></div>
+      </div>
+
+      <div class="library-bottom-grid">
+        <!-- Reading Now Card -->
+        <div class="card">
+          <div class="card-header-row">
+            <h2 class="card-title">📖 Reading Now</h2>
+            <span class="badge-soft-blue" id="reading-now-pct-badge">0%</span>
+          </div>
+          <div id="reading-now-container"></div>
+        </div>
+
+        <!-- Want to Read -->
+        <div class="card">
+          <div class="card-header-row">
+            <h2 class="card-title">🔖 Want to Read</h2>
+            <span class="badge-soft-blue" id="want-read-count">0</span>
+          </div>
+          <div id="want-read-list" class="checklist-stack"></div>
+          <form id="add-want-read-form" class="inline-add-form">
+            <input type="text" id="want-read-title" placeholder="Book title..." required maxlength="50" />
+            <input type="text" id="want-read-author" placeholder="Author" maxlength="30" />
+            <button type="submit" class="btn btn-sm btn-primary">+</button>
+          </form>
+        </div>
+
+        <!-- Watch List -->
+        <div class="card">
+          <div class="card-header-row">
+            <h2 class="card-title">🎬 Watch List</h2>
+            <span class="badge-soft-blue" id="watch-list-count">0</span>
+          </div>
+          <div id="watch-list-items" class="checklist-stack"></div>
+          <form id="add-watch-form" class="inline-add-form">
+            <input type="text" id="watch-title-input" placeholder="Movie, series or course..." required maxlength="50" />
+            <select id="watch-type-input" class="select-compact">
+              <option value="Movie">Movie</option>
+              <option value="Series">Series</option>
+              <option value="Doc">Doc</option>
+            </select>
+            <button type="submit" class="btn btn-sm btn-primary">+</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== YEAR TAB ==================== -->
+    <section id="tab-year" class="tab-panel" role="tabpanel">
+      <div class="card year-mountain-card">
+        <div class="card-header-row">
+          <div>
+            <h2 class="section-title">365-Day Dot Mountain • 2027</h2>
+            <p class="section-subtitle">Every single day of 2027 forms a mountain peak. Click any dot to color-code your day!</p>
+          </div>
+          <div class="year-counter-box">
+            <div class="year-counter-big"><span id="year-days-count">1</span> <small>of 365 days</small></div>
+            <div class="year-counter-sub" id="year-pct-sub">0.3% complete • 364 days left</div>
+          </div>
+        </div>
+
+        <!-- Paint brush selector -->
+        <div class="year-legend-bar">
+          <span class="legend-label">Click-to-mark brush:</span>
+          <button class="brush-btn active" data-brush="done">
+            <span class="dot-swatch swatch-done"></span> Completed
+          </button>
+          <button class="brush-btn" data-brush="gold">
+            <span class="dot-swatch swatch-gold"></span> Golden Day
+          </button>
+          <button class="brush-btn" data-brush="habit">
+            <span class="dot-swatch swatch-habit"></span> Full Habits
+          </button>
+          <button class="brush-btn" data-brush="clear">
+            <span class="dot-swatch swatch-empty"></span> Clear
+          </button>
+          <span class="year-hover-readout" id="year-hover-readout">Hover a dot to see the date</span>
+        </div>
+
+        <!-- SVG 365-Day Dot Mountain -->
+        <div class="year-mountain-stage" id="year-mountain-stage">
+          <!-- Rendered by JS -->
+        </div>
+
+        <div class="year-stats-row" id="year-stats-row"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <span>My 2027 Life Planner • All data automatically saved in your browser's localStorage.</span>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
