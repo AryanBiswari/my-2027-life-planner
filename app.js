@@ -1,7 +1,7 @@
 (() => {
   "use strict";
 
-  const STORAGE_KEY = "my2027LifePlanner_v1";
+  const STORAGE_KEY = "my2027LifePlanner_v2";
   const MONTHS_2027 = [
     "January", "February", "March", "April", "May", "June",
     "July", "August", "September", "October", "November", "December"
@@ -59,177 +59,67 @@
     return d.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
   }
 
-  // Default Pre-filled Demo Data
+  // Clean Empty Default State (so users start fresh from scratch)
   function createDefaultState() {
     const today = getToday2027Info();
-    const yearMarks = {};
-    // Automatically mark today (current day of 2027) as done
-    for (let i = 1; i <= today.dayOfYear; i++) {
-      yearMarks[i] = i === today.dayOfYear ? "gold" : "done";
-    }
 
     return {
-      points: 420,
-      streak: 5,
-      pomoSessions: 1,
+      points: 0,
+      streak: 0,
+      pomoSessions: 0,
       priorities: [
-        { id: "p1", text: "Plan Q1 roadmap & top 3 annual goals", done: true },
-        { id: "p2", text: "Finish 45-minute deep focus study block", done: false },
-        { id: "p3", text: "Evening walk & stretch before sunset", done: false }
+        { id: "p1", text: "", done: false },
+        { id: "p2", text: "", done: false },
+        { id: "p3", text: "", done: false }
       ],
-      todos: [
-        { id: "t1", text: "Reply to client proposal email", done: true },
-        { id: "t2", text: "Organize desktop files & 2027 folders", done: false },
-        { id: "t3", text: "Buy fresh groceries for the week", done: false },
-        { id: "t4", text: "Read 20 pages before bedtime", done: false }
-      ],
-      routines: [
-        { id: "r1", text: "Drink a full glass of water on waking", done: true },
-        { id: "r2", text: "No phone before 9:00 AM", done: true },
-        { id: "r3", text: "10-min morning mobility & sunlight", done: false },
-        { id: "r4", text: "Plan tomorrow's top 3 priorities", done: false }
-      ],
-      schedule: [
-        { id: "s1", time: "08:00 AM", title: "Morning routine & coffee", done: true },
-        { id: "s2", time: "10:00 AM", title: "Deep work: Priority #1", done: false },
-        { id: "s3", time: "01:00 PM", title: "Lunch break & short walk", done: false },
-        { id: "s4", time: "03:30 PM", title: "Creative project / reading", done: false },
-        { id: "s5", time: "06:30 PM", title: "Workout & dinner", done: false }
-      ],
-      habits: [
-        { id: "h1", name: "💪 Workout", days: [true, true, false, true, true, false, false] },
-        { id: "h2", name: "📖 Read 20 mins", days: [true, false, true, true, true, false, false] },
-        { id: "h3", name: "📵 No phone before 9 AM", days: [true, true, true, false, true, false, false] },
-        { id: "h4", name: "📝 Plan tomorrow", days: [false, true, true, true, false, false, false] }
-      ],
+      todos: [],
+      routines: [],
+      schedule: [],
+      habits: [],
       health: {
         mood: "good",
-        energy: 74,
-        water: 4,
-        sleep: 7,
+        energy: 50,
+        water: 0,
+        sleep: 0,
         sleepTarget: 8,
         weekly: [
-          { day: "Mon", mood: "great", sleep: 8, water: 7, energy: 85 },
-          { day: "Tue", mood: "good", sleep: 7, water: 6, energy: 72 },
-          { day: "Wed", mood: "okay", sleep: 6, water: 5, energy: 58 },
-          { day: "Thu", mood: "good", sleep: 8, water: 8, energy: 80 },
-          { day: "Fri", mood: "good", sleep: 7, water: 4, energy: 74 },
+          { day: "Mon", mood: "okay", sleep: 0, water: 0, energy: 0 },
+          { day: "Tue", mood: "okay", sleep: 0, water: 0, energy: 0 },
+          { day: "Wed", mood: "okay", sleep: 0, water: 0, energy: 0 },
+          { day: "Thu", mood: "okay", sleep: 0, water: 0, energy: 0 },
+          { day: "Fri", mood: "okay", sleep: 0, water: 0, energy: 0 },
           { day: "Sat", mood: "okay", sleep: 0, water: 0, energy: 0 },
           { day: "Sun", mood: "okay", sleep: 0, water: 0, energy: 0 }
         ]
       },
-      goals: [
-        {
-          id: "g1",
-          title: "Launch Side Project MVP",
-          category: "Career",
-          milestones: [
-            { id: "gm1", text: "Validate idea & wireframe UI", done: true },
-            { id: "gm2", text: "Build core interactive prototype", done: true },
-            { id: "gm3", text: "Test with 5 beta users", done: false },
-            { id: "gm4", text: "Ship public launch v1.0", done: false }
-          ]
-        },
-        {
-          id: "g2",
-          title: "Build Consistent Fitness",
-          category: "Health",
-          milestones: [
-            { id: "gm5", text: "Complete 10 workouts in January", done: true },
-            { id: "gm6", text: "Run a non-stop 5K", done: false },
-            { id: "gm7", text: "Hit 8 hours sleep 5 days/week", done: false },
-            { id: "gm8", text: "Complete 100 workouts in 2027", done: false }
-          ]
-        },
-        {
-          id: "g3",
-          title: "Read 12 Books in 2027",
-          category: "Learning",
-          milestones: [
-            { id: "gm9", text: "Finish 1 book in Jan", done: true },
-            { id: "gm10", text: "Reach 3 books by March", done: false },
-            { id: "gm11", text: "Reach 6 books by June", done: false },
-            { id: "gm12", text: "Finish book #12 by December", done: false }
-          ]
-        },
-        {
-          id: "g4",
-          title: "Build ₹1,00,000 Safety Cushion",
-          category: "Finance",
-          milestones: [
-            { id: "gm13", text: "Save first ₹25,000", done: true },
-            { id: "gm14", text: "Reach ₹50,000 milestone", done: false },
-            { id: "gm15", text: "Track 15 no-spend days in a month", done: false },
-            { id: "gm16", text: "Hit ₹1,00,000 emergency fund", done: false }
-          ]
-        }
-      ],
+      goals: [],
       money: {
-        salary: 65000,
-        transactions: [
-          { id: "tx1", type: "income", desc: "Freelance UI Audit", category: "Side Income", amount: 12000, date: "Jan 1" },
-          { id: "tx2", type: "expense", desc: "Monthly Rent", category: "Housing", amount: 16500, date: "Jan 1" },
-          { id: "tx3", type: "expense", desc: "Fresh Groceries", category: "Food", amount: 2450, date: "Jan 1" },
-          { id: "tx4", type: "expense", desc: "Metro Pass Top-Up", category: "Transport", amount: 800, date: "Jan 1" }
-        ],
-        jars: [
-          { id: "j1", name: "New Phone", target: 50000, current: 18500, color: "#3b82f6" },
-          { id: "j2", name: "Manali Trip", target: 30000, current: 12000, color: "#10b981" },
-          { id: "j3", name: "Emergency Fund", target: 100000, current: 38000, color: "#f59e0b" }
-        ],
-        subscriptions: [
-          { id: "sub1", name: "Spotify Premium", cost: 119 },
-          { id: "sub2", name: "Netflix Mobile", cost: 149 },
-          { id: "sub3", name: "Cloud Storage 200GB", cost: 210 },
-          { id: "sub4", name: "Gym Membership", cost: 1200 }
-        ],
-        noSpendDays: {
-          "2027-01-01": true
-        }
+        salary: 0,
+        transactions: [],
+        jars: [],
+        subscriptions: [],
+        noSpendDays: {}
       },
       journal: {
         selectedDate: today.iso,
-        entries: {
-          [today.iso]: {
-            win: "Started 2027 organized with a clear plan and calm mind!",
-            good1: "Warm morning sunlight with coffee",
-            good2: "Set up my gamified 2027 life planner",
-            good3: "Excited for fresh habits and steady progress",
-            body: "Today feels like a clean slate. Instead of trying to change everything overnight, I want to climb one small step every single day.",
-            sleepNote: "Grateful for a peaceful start. Tomorrow: focus on deep work before checking messages."
-          }
-        },
+        entries: {},
         weeklyReview: {
-          well: "Showed up consistently and set clear priorities each morning.",
-          improve: "Drink water earlier in the afternoon and sleep 30 minutes earlier.",
-          focus: "Protect my 10 AM deep focus block every weekday."
+          well: "",
+          improve: "",
+          focus: ""
         }
       },
       library: {
-        finished: [
-          { id: "b1", title: "Atomic Habits", author: "James Clear", color: "#2563EB", height: 140 },
-          { id: "b2", title: "Deep Work", author: "Cal Newport", color: "#0F766E", height: 128 },
-          { id: "b3", title: "Psychology of Money", author: "Morgan Housel", color: "#F59E0B", height: 136 },
-          { id: "b4", title: "Show Your Work", author: "Austin Kleon", color: "#EF4444", height: 116 },
-          { id: "b5", title: "Make Time", author: "Jake Knapp", color: "#8B5CF6", height: 132 }
-        ],
+        finished: [],
         readingNow: {
-          title: "The Almanack of Naval Ravikant",
-          author: "Eric Jorgenson",
-          progress: 42
+          title: "",
+          author: "",
+          progress: 0
         },
-        wantToRead: [
-          { id: "w1", title: "Designing Data-Intensive Apps", author: "Martin Kleppmann" },
-          { id: "w2", title: "Feel-Good Productivity", author: "Ali Abdaal" },
-          { id: "w3", title: "Slow Productivity", author: "Cal Newport" }
-        ],
-        watchList: [
-          { id: "wl1", title: "Free Solo", type: "Doc", done: false },
-          { id: "wl2", title: "The Bear (S1)", type: "Series", done: false },
-          { id: "wl3", title: "12th Fail", type: "Movie", done: true }
-        ]
+        wantToRead: [],
+        watchList: []
       },
-      yearMarks
+      yearMarks: {}
     };
   }
 
@@ -634,7 +524,7 @@
         (p, idx) => `
       <div class="priority-item ${p.done ? "done" : ""}">
         <span class="priority-num">${idx + 1}</span>
-        <input type="text" class="priority-text-input" data-id="${p.id}" value="${escapeHtml(p.text)}" aria-label="Priority ${idx + 1}" />
+        <input type="text" class="priority-text-input" data-id="${p.id}" value="${escapeHtml(p.text)}" placeholder="Set priority #${idx + 1}..." aria-label="Priority ${idx + 1}" />
         <button class="check-btn ${p.done ? "checked" : ""}" data-id="${p.id}" aria-label="Toggle priority ${idx + 1}">
           ${p.done ? "✓" : ""}
         </button>
@@ -1706,9 +1596,9 @@
 
   // ==================== WIRE UP ALL FORMS & EVENTS ====================
   function wireForms() {
-    // Reset demo data
+    // Reset all planner data
     document.getElementById("reset-demo-btn").addEventListener("click", () => {
-      if (confirm("Reset all data back to the pre-filled 2027 demo planner?")) {
+      if (confirm("Reset all planner data and start fresh?")) {
         state = createDefaultState();
         selectedBookId = null;
         calMonth = getToday2027Info().monthIndex;
@@ -1719,7 +1609,7 @@
         resetPomodoroState();
         saveState();
         renderAll();
-        showToast("Demo data restored!");
+        showToast("Planner reset — ready for a fresh start!");
       }
     });
 
